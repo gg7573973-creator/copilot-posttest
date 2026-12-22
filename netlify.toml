@@ -1,0 +1,4 @@
+[build]
+  # Plain static site: no framework, package manager or build command.
+  # The page and its image are served straight from the repository root.
+  publish = "."
