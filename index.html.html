@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الاختبار البعدي | ورشة من التوظيف إلى التأثير: رحلة المعلمة مع Microsoft Copilot</title>
+
+  <!-- Google Fonts: Cairo & Amiri for Certificate -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'serif']
+          },
+          colors: {
+            navy: '#0f172a',
+            skybrand: '#0ea5e9',
+            goldbrand: '#d97706'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #0f172a;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(14, 165, 233, 0.20) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(217, 119, 6, 0.16) 0px, transparent 50%);
+      min-height: 100vh;
+    }
+
+    /* Ornate soft pattern for certificate background */
+    .cert-bg {
+      background-color: #fffdf7;
+      background-image:
+        radial-gradient(rgba(217, 119, 6, 0.08) 1px, transparent 1px),
+        radial-gradient(rgba(15, 23, 42, 0.04) 1px, #fffdf7 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+
+    /* Stamp blending so white background disappears cleanly */
+    .official-stamp {
+      mix-blend-mode: multiply;
+      filter: contrast(1.08) saturate(1.1);
+    }
+
+    /* Fade-in animation */
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    /* Print / Save as PDF styling: A4 Landscape, Certificate & Stamp ONLY */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 0;
+      }
+
+      html, body {
+        width: 297mm;
+        height: 210mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        background-image: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .no-print,
+      header,
+      footer,
+      #welcome-screen,
+      #quiz-screen,
+      #results-summary-card,
+      #cert-actions,
+      #fail-box,
+      #toast-message {
+        display: none !important;
+      }
+
+      main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+      }
+
+      #results-screen {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      #certificate-wrapper {
+        display: block !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        width: 100% !important;
+      }
+
+      #certificate-card {
+        width: 297mm !important;
+        height: 210mm !important;
+        max-width: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 12mm !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .official-stamp {
+        mix-blend-mode: multiply !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-100 flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="no-print w-full border-b border-slate-700/70 bg-slate-900/80 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-amber-500 flex items-center justify-center shadow-lg shrink-0 font-black text-white text-lg">
+          ن
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs sm:text-sm font-extrabold text-sky-400 truncate">الاختبار البعدي التفاعلي</div>
+          <div class="text-xs sm:text-sm text-slate-200 font-semibold truncate">من التوظيف إلى التأثير: رحلة المعلمة مع Microsoft Copilot</div>
+        </div>
+      </div>
+
+      <!-- Fullscreen Button -->
+      <button
+        id="fullscreen-btn"
+        type="button"
+        class="shrink-0 inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/80 text-slate-100 text-xs sm:text-sm font-bold transition active:scale-95"
+      >
+        <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+        </svg>
+        <span id="fs-text">ملء الشاشة</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Toast Notification (No alert()) -->
+  <div id="toast-message" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-slate-900 border border-sky-500/70 text-white text-sm font-bold shadow-2xl text-center max-w-[90vw]"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col justify-center">
+
+    <!-- 1. Welcome Screen -->
+    <section id="welcome-screen" class="fade-in max-w-2xl mx-auto w-full">
+      <div class="bg-slate-800/85 backdrop-blur-xl border border-slate-700/80 rounded-3xl p-6 sm:p-10 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-20 -left-20 w-52 h-52 bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -right-20 w-52 h-52 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 text-center">
+          <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs sm:text-sm font-bold mb-5">
+            <span>الثانوية الثالثة بالدمام</span>
+            <span>•</span>
+            <span>تطوير مهني رقمي</span>
+          </span>
+
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight mb-3">
+            الاختبار البعدي التفاعلي
+          </h1>
+          <p class="text-base sm:text-lg text-amber-400 font-extrabold mb-3">
+            ورشة: من التوظيف إلى التأثير: رحلة المعلمة مع Microsoft Copilot
+          </p>
+          <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto mb-6">
+            قياس نواتج التعلم وإتقان توظيف أدوات الذكاء الاصطناعي في التخطيط والتصميم التعليمي وبناء الوكلاء وقياس الأثر.
+          </p>
+
+          <!-- Brief Info -->
+          <div class="inline-flex flex-wrap items-center justify-center gap-3 px-4 py-3 rounded-2xl bg-slate-900/80 border border-amber-500/40 text-xs sm:text-sm font-bold text-slate-100 mb-7">
+            <span class="text-sky-300">عدد الأسئلة: 10 أسئلة</span>
+            <span class="text-slate-600 hidden sm:inline">|</span>
+            <span class="text-amber-300">نسبة الاجتياز لإصدار الشهادة: 50% فأكثر (5 من 10)</span>
+          </div>
+
+          <!-- Teacher Name Form -->
+          <form id="start-form" class="text-right space-y-4 max-w-md mx-auto">
+            <div>
+              <label for="teacher-name" class="block text-sm font-bold text-slate-200 mb-1.5">
+                اسم المعلمة (مطلوب) <span class="text-rose-400">*</span>
+              </label>
+              <input
+                id="teacher-name"
+                type="text"
+                required
+                placeholder="اكتبي اسمكِ الثلاثي أو الرباعي كما تريدينه في الشهادة"
+                class="w-full px-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-600 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/30 text-white placeholder-slate-400 outline-none transition text-sm sm:text-base"
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-l from-sky-600 to-sky-500 hover:from-sky-500 hover:to-sky-400 text-white font-extrabold text-base sm:text-lg shadow-lg shadow-sky-900/40 transition active:scale-[0.98]"
+            >
+              ابدأ الاختبار البعدي ←
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Quiz Screen -->
+    <section id="quiz-screen" class="hidden fade-in max-w-3xl mx-auto w-full">
+      <div class="bg-slate-800/85 backdrop-blur-xl border border-slate-700/80 rounded-3xl p-5 sm:p-8 shadow-2xl">
+        <!-- Counter & Topic -->
+        <div class="flex items-center justify-between gap-3 mb-3 text-xs sm:text-sm font-bold">
+          <span id="question-counter" class="text-sky-300">السؤال 1 من 10</span>
+          <span id="question-topic" class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300">Copilot Chat</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden mb-6 border border-slate-700">
+          <div id="progress-bar" class="h-full bg-gradient-to-l from-amber-400 to-sky-500 transition-all duration-300 rounded-full" style="width: 10%"></div>
+        </div>
+
+        <!-- Question -->
+        <h2 id="question-text" class="text-lg sm:text-2xl font-extrabold text-white leading-relaxed mb-6"></h2>
+
+        <!-- Options -->
+        <div id="options-container" class="space-y-3 mb-6"></div>
+
+        <!-- Instant Feedback -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 sm:p-5 mb-6 border">
+          <div id="feedback-title" class="font-extrabold text-base sm:text-lg mb-1"></div>
+          <p id="feedback-explanation" class="text-sm sm:text-base leading-relaxed"></p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button
+            id="confirm-answer-btn"
+            type="button"
+            disabled
+            class="flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-l from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 disabled:opacity-45 disabled:cursor-not-allowed text-white font-extrabold text-base shadow-lg transition active:scale-[0.98]"
+          >
+            اعتماد الإجابة
+          </button>
+
+          <button
+            id="next-question-btn"
+            type="button"
+            class="hidden flex-1 py-3.5 px-6 rounded-2xl bg-gradient-to-l from-sky-600 to-sky-500 hover:from-sky-500 hover:to-sky-400 text-white font-extrabold text-base shadow-lg transition active:scale-[0.98]"
+          >
+            السؤال التالي ←
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Results & Certificate Screen -->
+    <section id="results-screen" class="hidden fade-in w-full">
+
+      <!-- Score Summary Card (No Print) -->
+      <div id="results-summary-card" class="no-print max-w-2xl mx-auto bg-slate-800/85 backdrop-blur-xl border border-slate-700/80 rounded-3xl p-6 sm:p-8 shadow-2xl text-center mb-8">
+        <div id="result-badge-icon" class="w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl shadow-lg"></div>
+        <h2 id="result-heading" class="text-2xl sm:text-3xl font-black text-white mb-2"></h2>
+        <p id="result-motivation" class="text-sm sm:text-base text-slate-300 leading-relaxed mb-6"></p>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-6">
+          <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 sm:p-4">
+            <div class="text-xs text-slate-400 font-bold mb-1">اسم المعلمة</div>
+            <div id="result-name" class="text-sm sm:text-base font-extrabold text-white truncate"></div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 sm:p-4">
+            <div class="text-xs text-slate-400 font-bold mb-1">الدرجة</div>
+            <div id="result-score" class="text-xl sm:text-2xl font-black text-sky-400"></div>
+          </div>
+          <div class="bg-slate-900/80 border border-slate-700 rounded-2xl p-3 sm:p-4">
+            <div class="text-xs text-slate-400 font-bold mb-1">النسبة المئوية</div>
+            <div id="result-percent" class="text-xl sm:text-2xl font-black text-amber-400"></div>
+          </div>
+        </div>
+
+        <!-- Shown ONLY when score < 50% -->
+        <div id="fail-box" class="hidden">
+          <div class="rounded-2xl bg-rose-500/10 border border-rose-500/35 p-4 text-rose-200 text-sm sm:text-base mb-5 leading-relaxed">
+            لم تصلي إلى نسبة الاجتياز المطلوبة (<strong>50%</strong> — 5 إجابات صحيحة على الأقل) لإصدار الشهادة. ثقتنا فيكِ كبيرة، أعيدي المحاولة الآن!
+          </div>
+          <button
+            id="retry-btn"
+            type="button"
+            class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-l from-sky-600 to-sky-500 hover:from-sky-500 hover:to-sky-400 text-white font-extrabold text-base shadow-lg transition active:scale-[0.98]"
+          >
+            إعادة الاختبار ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- Certificate Action Buttons (No Print) -->
+      <div id="cert-actions" class="no-print hidden flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-6">
+        <button
+          id="print-cert-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-amber-400/60 text-white font-extrabold text-sm sm:text-base shadow-xl transition active:scale-[0.98]"
+        >
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          <span>طباعة الشهادة</span>
+        </button>
+
+        <button
+          id="pdf-cert-btn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-gradient-to-l from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-white font-extrabold text-sm sm:text-base shadow-xl transition active:scale-[0.98]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>حفظ بصيغة PDF</span>
+        </button>
+      </div>
+
+      <!-- Official Certificate of Completion (Shown ONLY when score >= 50%) -->
+      <div id="certificate-wrapper" class="hidden w-full max-w-4xl mx-auto">
+        <div
+          id="certificate-card"
+          class="cert-bg relative rounded-3xl p-5 sm:p-8 md:p-10 text-slate-900 shadow-2xl border-[10px] border-slate-900 overflow-hidden"
+        >
+          <!-- Double Ornate Gold Frame -->
+          <div class="border-4 border-double border-amber-600 rounded-2xl p-6 sm:p-10 h-full flex flex-col justify-between relative bg-white/65">
+
+            <!-- Gold Corner Ornaments -->
+            <div class="w-10 h-10 border-t-4 border-r-4 border-amber-500 absolute top-2 right-2 rounded-tr-lg pointer-events-none"></div>
+            <div class="w-10 h-10 border-t-4 border-l-4 border-amber-500 absolute top-2 left-2 rounded-tl-lg pointer-events-none"></div>
+            <div class="w-10 h-10 border-b-4 border-r-4 border-amber-500 absolute bottom-2 right-2 rounded-br-lg pointer-events-none"></div>
+            <div class="w-10 h-10 border-b-4 border-l-4 border-amber-500 absolute bottom-2 left-2 rounded-bl-lg pointer-events-none"></div>
+
+            <!-- Top Title -->
+            <div class="text-center">
+              <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-slate-900 text-amber-300 text-xs sm:text-sm font-bold mb-3">
+                <span>✦</span>
+                <span>الإدارة العامة للتعليم بالمنطقة الشرقية • الثانوية الثالثة بالدمام</span>
+                <span>✦</span>
+              </div>
+
+              <h3 class="font-amiri text-3xl sm:text-5xl font-bold text-slate-900 mb-2">
+                شهادة إتمام ورشة تدريبية
+              </h3>
+              <div class="w-44 h-1 bg-gradient-to-l from-amber-500 via-sky-500 to-amber-500 mx-auto rounded-full mb-5"></div>
+            </div>
+
+            <!-- Certificate Body -->
+            <div class="text-center space-y-4 my-2">
+              <p class="text-base sm:text-xl text-slate-800 font-bold leading-relaxed">
+                تشهد إدارة الثانوية الثالثة بالدمام بأن المعلمة:
+              </p>
+
+              <div class="py-1">
+                <p id="cert-teacher-name" class="font-amiri text-3xl sm:text-5xl font-bold text-sky-800 border-b-2 border-amber-500/70 inline-block px-8 pb-2">
+                  اسم المعلمة
+                </p>
+              </div>
+
+              <p class="text-base sm:text-xl text-slate-800 font-semibold leading-relaxed max-w-3xl mx-auto">
+                قد أتمّت بنجاح متطلبات ورشة
+                <strong class="text-slate-900">«من التوظيف إلى التأثير: رحلة المعلمة مع Microsoft Copilot»</strong>
+                واجتازت الاختبار البعدي بنجاح بنسبة
+                <strong id="cert-percent" class="text-amber-700 font-black">100%</strong>.
+              </p>
+
+              <p class="text-sm sm:text-base text-slate-700 font-bold pt-1">
+                إعداد وتقديم الورشة: الأستاذة ندى العتيق
+              </p>
+            </div>
+
+            <!-- Footer: Date, Official Stamp, School Administration -->
+            <div class="grid grid-cols-3 items-end gap-4 mt-8 pt-4">
+              <!-- Date -->
+              <div class="text-right">
+                <div class="text-xs sm:text-sm text-slate-500 font-bold mb-1">التاريخ</div>
+                <div id="cert-date" class="text-sm sm:text-base font-extrabold text-slate-900"></div>
+              </div>
+
+              <!-- Official Stamp Image -->
+              <div class="flex flex-col items-center justify-center">
+                <img
+                  src="stamp.jpeg"
+                  alt="ختم الثانوية الثالثة بالدمام"
+                  class="official-stamp w-36 sm:w-44 h-auto object-contain select-none"
+                  onerror="this.style.display='none';"
+                />
+              </div>
+
+              <!-- Administration -->
+              <div class="text-left">
+                <div class="text-xs sm:text-sm text-slate-500 font-bold mb-1">الاعتماد</div>
+                <div class="text-sm sm:text-base font-extrabold text-slate-900">إدارة الثانوية الثالثة بالدمام</div>
+                <div class="w-32 h-0.5 bg-slate-800 mr-auto mt-1"></div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print w-full border-t border-slate-800 bg-slate-900/70 py-4 px-4 text-center">
+    <p class="text-xs sm:text-sm text-slate-400 font-semibold">
+      إعداد وتقديم: <span class="text-amber-400 font-bold">الأستاذة ندى العتيق</span> • الثانوية الثالثة بالدمام © 2026
+    </p>
+  </footer>
+
+  <script>
+    // ضعي رابط Web App (/exec) الخاص بجدول Google Sheets هنا عند الرغبة في تسجيل النتائج تلقائياً
+    const SHEET_WEBHOOK_URL = "";
+
+    // 10 Workshop Post-Test Questions
+    const QUESTIONS = [
+      {
+        topic: "Copilot Chat",
+        question: "عند صياغة أمر تعليمي (Prompt) فعّال في Copilot Chat، ما العناصر الأساسية التي تضمن الحصول على محتوى دقيق وملائم للصف؟",
+        options: [
+          "كتابة كلمة واحدة عامة فقط مثل «الرياضيات».",
+          "تحديد الدور، والسياق الصفي، والمهمة المطلوبة، وصيغة المخرجات.",
+          "تكرار السؤال نفسه عدة مرات دون أي تفاصيل إضافية.",
+          "الاكتفاء بطلب الإجابة دون توضيح المرحلة الدراسية."
+        ],
+        correctIndex: 1,
+        explanation: "تحديد الدور (معلمة)، والسياق (المرحلة والدرس)، والمهمة، وشكل المخرجات يرفع دقة وملاءمة استجابة Copilot بشكل كبير."
+      },
+      {
+        topic: "Prompt Coach",
+        question: "ما الدور الأساسي لأداة Prompt Coach عند العمل على الأوامر التعليمية في Microsoft Copilot؟",
+        options: [
+          "رصد حضور وغياب الطالبات يومياً.",
+          "تحليل الأوامر النصية وتحسين وضوحها مع شرح سبب التعديلات المقترحة.",
+          "تصميم جداول الحصص المدرسية تلقائياً فقط.",
+          "إغلاق المحادثات القديمة وحذفها نهائياً."
+        ],
+        correctIndex: 1,
+        explanation: "تساعد Prompt Coach المعلمة على صقل أوامرها النصية وتفسير التعديلات المقترحة لتطوير مهارة هندسة الأوامر."
+      },
+      {
+        topic: "Notebooks",
+        question: "ما الميزة الأبرز لاستخدام «دفتر الدرس الذكي» (Notebooks) مقارنةً بالدردشة العامة في Copilot؟",
+        options: [
+          "العمل بدون أي مصادر أو ملاحظات للدرس.",
+          "جمع مصادر الدرس وملاحظاته في سياق واحد لتوليد أنشطة ومحتوى مترابط.",
+          "استخدامه لطباعة الشهادات فقط.",
+          "السماح بإضافة جملة واحدة فقط لكل درس."
+        ],
+        correctIndex: 1,
+        explanation: "تحفظ Notebooks سياق الدرس ومصادره في مساحة واحدة، مما يجعل الأنشطة والملخصات متسقة مع أهداف التعلم."
+      },
+      {
+        topic: "Study and Learn",
+        question: "كيف تدعم ميزة Study and Learn تعلم الطالبات داخل الفصل أو خارجه؟",
+        options: [
+          "إعطاء الإجابة النهائية مباشرة دون أي شرح.",
+          "تبسيط المفاهيم خطوة بخطوة وتشجيع الفهم والتفكير التفاعلي.",
+          "منع الطالبات من طرح الأسئلة.",
+          "استبدال الكتاب المدرسي بالكامل."
+        ],
+        correctIndex: 1,
+        explanation: "توجه Study and Learn المتعلمة تدريجياً عبر الشرح والتفاعل لتعزيز الفهم العميق بدلاً من التلقين المباشر."
+      },
+      {
+        topic: "Agent Builder",
+        question: "عند إنشاء وكيل تعليمي مخصص عبر Agent Builder، ما أهمية كتابة إرشادات واضحة ودقيقة للوكيل؟",
+        options: [
+          "تحديد دوره ونطاق إجاباته وأسلوب تواصله وحدوده التربوية مع الطالبات.",
+          "إلغاء دور المعلمة الإشرافي بالكامل.",
+          "تقليل سرعة استجابة الوكيل أثناء الشرح.",
+          "تغيير ألوان واجهة المتصفح فقط."
+        ],
+        correctIndex: 0,
+        explanation: "الإرشادات المنظمة تضمن التزام الوكيل بهدفه التعليمي وعدم خروجه عن محتوى الدرس أو مستوى الطالبات."
+      },
+      {
+        topic: "Agent Builder vs Copilot Studio",
+        question: "ما الاعتبار الرئيسي عند المقارنة بين Agent Builder وCopilot Studio في البيئة التعليمية؟",
+        options: [
+          "لا يوجد أي فرق بينهما في الإمكانات أو الصلاحيات.",
+          "مراعاة متطلبات الترخيص والأرصدة (Credits) وسياسات المؤسسة عند التوسع.",
+          "Copilot Studio لا يتطلب أي صلاحيات إدارية.",
+          "Agent Builder يعمل بدون حساب Microsoft 365."
+        ],
+        correctIndex: 1,
+        explanation: "يوفر Copilot Studio قدرات ربط وتخصيص أوسع، لكنه يخضع لمتطلبات الترخيص والأرصدة وسياسة الجهة التعليمية."
+      },
+      {
+        topic: "المراجعة البشرية",
+        question: "بعد توليد خطة درس أو أسئلة باستخدام Microsoft Copilot، ما المسؤولية المهنية الأولى للمعلمة؟",
+        options: [
+          "مشاركة المخرجات مع الطالبات مباشرة دون مراجعة.",
+          "مراجعة المحتوى والتحقق من الدقة العلمية والملاءمة التربوية قبل اعتماده.",
+          "افتراض أن مخرجات الذكاء الاصطناعي خالية من الأخطاء دائماً.",
+          "إزالة أهداف الدرس من الخطة."
+        ],
+        correctIndex: 1,
+        explanation: "الذكاء الاصطناعي أداة مساعدة؛ وتبقى المعلمة هي المسؤولة عن جودة المحتوى ودقته العلمية ومناسبته للفئة العمرية."
+      },
+      {
+        topic: "قياس الأثر - Microsoft Forms",
+        question: "كيف تسهم أداة Microsoft Forms في قياس أثر الورشة التدريبية أو الدرس بفعالية؟",
+        options: [
+          "جمع استجابات الاختبار القبلي والبعدي تلقائياً وتسهيل تحليل النتائج.",
+          "تغيير محتوى العرض التقديمي أثناء الإلقاء.",
+          "إرسال إشعارات الصيانة التقنية للمدرسة.",
+          "تحرير مقاطع الفيديو التعليمية."
+        ],
+        correctIndex: 0,
+        explanation: "توفر Microsoft Forms جمعاً منظماً للبيانات وتقارير فورية تُستخدم مباشرة لمقارنة الأداء القبلي والبعدي."
+      },
+      {
+        topic: "معادلة هيك لمكسب التعلم",
+        question: "ما الهدف الأساسي من حساب «مكسب التعلم المعياري» باستخدام معادلة هيك (Hake Gain) بعد الاختبار البعدي؟",
+        options: [
+          "معرفة عدد الشرائح التي عُرضت في الورشة.",
+          "قياس مقدار التحسن الفعلي للمتعلمات مقارنةً بمستواهن في الاختبار القبلي.",
+          "حساب سرعة الاتصال بالإنترنت في القاعة.",
+          "تحديد أسماء الغائبات فقط."
+        ],
+        correctIndex: 1,
+        explanation: "تقيس معادلة هيك نسبة التحسن الفعلي من المساحة المتاحة للتعلم، مما يقدم مؤشراً علمياً واضحاً لأثر التدريب."
+      },
+      {
+        topic: "استدامة الأثر",
+        question: "ما الممارسة الأفضل لضمان انتقال أثر ورشة Microsoft Copilot إلى الميدان الصفي بعد انتهائها؟",
+        options: [
+          "تطبيق أداة واحدة أو أكثر في درس فعلي وتوثيق الشواهد والنتائج في ملف الإنجاز.",
+          "الاحتفاظ بالشهادة فقط دون أي تطبيق عملي.",
+          "إغلاق الحساب وعدم استخدام Copilot مرة أخرى.",
+          "الاكتفاء بالمشاهدة النظرية دون تجربة."
+        ],
+        correctIndex: 0,
+        explanation: "التطبيق العملي الموثق بالشواهد هو ما يحوّل المعرفة التدريبية إلى أثر ملموس ومستدام على تعلم الطالبات."
+      }
+    ];
+
+    // App State
+    const state = {
+      teacherName: "",
+      currentIndex: 0,
+      selectedOption: null,
+      answered: false,
+      score: 0,
+      sentToSheet: false
+    };
+
+    // DOM References
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+
+    const startForm = document.getElementById("start-form");
+    const teacherNameInput = document.getElementById("teacher-name");
+
+    const questionCounter = document.getElementById("question-counter");
+    const questionTopic = document.getElementById("question-topic");
+    const progressBar = document.getElementById("progress-bar");
+    const questionText = document.getElementById("question-text");
+    const optionsContainer = document.getElementById("options-container");
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackExplanation = document.getElementById("feedback-explanation");
+    const confirmAnswerBtn = document.getElementById("confirm-answer-btn");
+    const nextQuestionBtn = document.getElementById("next-question-btn");
+
+    const toastEl = document.getElementById("toast-message");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 3600);
+    }
+
+    // Fullscreen toggle
+    document.getElementById("fullscreen-btn").addEventListener("click", () => {
+      const fsText = document.getElementById("fs-text");
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().then(() => {
+          fsText.textContent = "إنهاء ملء الشاشة";
+        }).catch(() => {
+          showToast("متصفحكِ لا يدعم ملء الشاشة التلقائي هنا.");
+        });
+      } else {
+        document.exitFullscreen?.().then(() => {
+          fsText.textContent = "ملء الشاشة";
+        }).catch(() => {});
+      }
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      document.getElementById("fs-text").textContent = document.fullscreenElement ? "إنهاء ملء الشاشة" : "ملء الشاشة";
+    });
+
+    // Start Quiz
+    startForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nameVal = teacherNameInput.value.trim();
+      if (!nameVal) {
+        showToast("يرجى إدخال اسم المعلمة أولاً قبل البدء.");
+        teacherNameInput.focus();
+        return;
+      }
+
+      state.teacherName = nameVal;
+      state.currentIndex = 0;
+      state.selectedOption = null;
+      state.answered = false;
+      state.score = 0;
+      state.sentToSheet = false;
+
+      welcomeScreen.classList.add("hidden");
+      resultsScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Render Question
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const total = QUESTIONS.length;
+      state.selectedOption = null;
+      state.answered = false;
+
+      questionCounter.textContent = `السؤال ${state.currentIndex + 1} من ${total}`;
+      questionTopic.textContent = q.topic;
+      progressBar.style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+      questionText.textContent = q.question;
+
+      optionsContainer.innerHTML = "";
+      const letters = ["أ", "ب", "ج", "د"];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "w-full text-right p-4 rounded-2xl border-2 border-slate-600/80 bg-slate-900/75 hover:bg-slate-900 hover:border-sky-400 text-slate-100 font-semibold text-sm sm:text-base transition flex items-start gap-3";
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-lg bg-slate-800 border border-slate-600 text-sky-300 font-extrabold text-sm flex items-center justify-center">${letters[idx]}</span>
+          <span class="leading-relaxed">${optText}</span>
+        `;
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      feedbackBox.classList.add("hidden");
+      confirmAnswerBtn.disabled = true;
+      confirmAnswerBtn.classList.remove("hidden");
+      nextQuestionBtn.classList.add("hidden");
+      nextQuestionBtn.textContent =
+        state.currentIndex === total - 1 ? "عرض النتيجة والشهادة ←" : "السؤال التالي ←";
+    }
+
+    // Select Option
+    function selectOption(idx) {
+      if (state.answered) return;
+      state.selectedOption = idx;
+      confirmAnswerBtn.disabled = false;
+
+      const buttons = optionsContainer.querySelectorAll("button");
+      buttons.forEach((btn, i) => {
+        if (i === idx) {
+          btn.classList.remove("border-slate-600/80", "bg-slate-900/75");
+          btn.classList.add("border-sky-400", "bg-sky-500/15", "ring-2", "ring-sky-400/25");
+        } else {
+          btn.classList.remove("border-sky-400", "bg-sky-500/15", "ring-2", "ring-sky-400/25");
+          btn.classList.add("border-slate-600/80", "bg-slate-900/75");
+        }
+      });
+    }
+
+    // Confirm Answer
+    confirmAnswerBtn.addEventListener("click", () => {
+      if (state.selectedOption === null || state.answered) return;
+      state.answered = true;
+
+      const q = QUESTIONS[state.currentIndex];
+      const isCorrect = state.selectedOption === q.correctIndex;
+      if (isCorrect) state.score += 1;
+
+      const buttons = optionsContainer.querySelectorAll("button");
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:bg-slate-900", "hover:border-sky-400", "ring-2", "ring-sky-400/25");
+
+        if (i === q.correctIndex) {
+          btn.classList.remove("border-slate-600/80", "bg-slate-900/75", "border-sky-400", "bg-sky-500/15");
+          btn.classList.add("border-emerald-400", "bg-emerald-500/20", "text-emerald-100");
+        } else if (i === state.selectedOption && !isCorrect) {
+          btn.classList.remove("border-slate-600/80", "bg-slate-900/75", "border-sky-400", "bg-sky-500/15");
+          btn.classList.add("border-rose-400", "bg-rose-500/20", "text-rose-100");
+        } else {
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      feedbackBox.classList.remove(
+        "hidden",
+        "bg-emerald-500/15", "border-emerald-400/50", "text-emerald-100",
+        "bg-rose-500/15", "border-rose-400/50", "text-rose-100"
+      );
+
+      if (isCorrect) {
+        feedbackBox.classList.add("bg-emerald-500/15", "border-emerald-400/50", "text-emerald-100");
+        feedbackTitle.textContent = "✓ إجابة صحيحة — أحسنتِ!";
+      } else {
+        feedbackBox.classList.add("bg-rose-500/15", "border-rose-400/50", "text-rose-100");
+        feedbackTitle.textContent = "✗ إجابة غير صحيحة";
+      }
+
+      feedbackExplanation.textContent = q.explanation;
+      confirmAnswerBtn.classList.add("hidden");
+      nextQuestionBtn.classList.remove("hidden");
+    });
+
+    // Next Question
+    nextQuestionBtn.addEventListener("click", () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Show Results & Certificate
+    function showResults() {
+      const total = QUESTIONS.length;
+      const percent = Math.round((state.score / total) * 100);
+      const passed = percent >= 50;
+
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+
+      document.getElementById("result-name").textContent = state.teacherName;
+      document.getElementById("result-score").textContent = `${state.score} / ${total}`;
+      document.getElementById("result-percent").textContent = `${percent}%`;
+
+      const badgeIcon = document.getElementById("result-badge-icon");
+      const heading = document.getElementById("result-heading");
+      const motivation = document.getElementById("result-motivation");
+      const failBox = document.getElementById("fail-box");
+      const certActions = document.getElementById("cert-actions");
+      const certWrapper = document.getElementById("certificate-wrapper");
+
+      const formattedDate = new Intl.DateTimeFormat("ar-SA", {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      }).format(new Date());
+
+      if (passed) {
+        badgeIcon.textContent = "🏆";
+        badgeIcon.className = "w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl shadow-lg bg-gradient-to-br from-amber-400 to-sky-500";
+        heading.textContent = "مبروك! اجتزتِ الاختبار البعدي بنجاح";
+        motivation.textContent =
+          percent >= 80
+            ? "أداء متميز وإتقان رائع لمهارات Microsoft Copilot! نتمنى لكِ أثراً تعليمياً ملهماً."
+            : "إنجاز جميل وتقدم واضح نحو توظيف الذكاء الاصطناعي بوعي في صفكِ.";
+
+        failBox.classList.add("hidden");
+        certActions.classList.remove("hidden");
+        certWrapper.classList.remove("hidden");
+
+        document.getElementById("cert-teacher-name").textContent = state.teacherName;
+        document.getElementById("cert-percent").textContent = `${percent}%`;
+        document.getElementById("cert-date").textContent = formattedDate;
+      } else {
+        badgeIcon.textContent = "💪";
+        badgeIcon.className = "w-16 h-16 mx-auto mb-4 rounded-2xl flex items-center justify-center text-3xl shadow-lg bg-slate-700 border border-rose-400/50";
+        heading.textContent = "فرصة رائعة للمراجعة وإعادة المحاولة";
+        motivation.textContent = "لم تصلي إلى نسبة الاجتياز (50%) هذه المرة، لكن خطوتكِ التالية ستكون أقوى.";
+
+        failBox.classList.remove("hidden");
+        certActions.classList.add("hidden");
+        certWrapper.classList.add("hidden");
+      }
+
+      // Send to Google Sheets webhook if configured
+      if (SHEET_WEBHOOK_URL && !state.sentToSheet) {
+        state.sentToSheet = true;
+        fetch(SHEET_WEBHOOK_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            traineeName: state.teacherName,
+            score: state.score,
+            total: total,
+            percent: percent,
+            workshop: "Microsoft Copilot (الاختبار البعدي)",
+            date: formattedDate
+          })
+        }).catch(() => {});
+      }
+    }
+
+    // Retry Quiz
+    document.getElementById("retry-btn").addEventListener("click", () => {
+      state.currentIndex = 0;
+      state.selectedOption = null;
+      state.answered = false;
+      state.score = 0;
+      state.sentToSheet = false;
+
+      resultsScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Print Certificate
+    document.getElementById("print-cert-btn").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Save as PDF via Print Dialog
+    document.getElementById("pdf-cert-btn").addEventListener("click", () => {
+      showToast("في نافذة الطباعة اختاري الوجهة: Save as PDF (حفظ بتنسيق PDF)");
+      setTimeout(() => {
+        window.print();
+      }, 450);
+    });
+  </script>
+</body>
+</html>
